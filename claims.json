@@ -1,0 +1,227 @@
+{
+  "opening-filingqa": {
+    "says": "FilingQA shows the passage behind every answer.",
+    "quote": "each citing the filing chunk it came from",
+    "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/README.md?plain=1#L3-L6"
+  },
+  "opening-agent-bridge": {
+    "says": "agent-bridge checks what an AI coder says it did against Git.",
+    "quote": "the supervisor checks the repo",
+    "source": "https://github.com/Dakuaisu/agent-bridge/blob/3c3f53641cd5f817da0a29ce614de75c7d006729/README.md?plain=1#L6-L7"
+  },
+  "opening-clusternav": {
+    "says": "ClusterNav stops showing a turn when the GPS position is more than five seconds old.",
+    "quote": "A position older than 5 s … pauses the arrows",
+    "source": "https://github.com/Dakuaisu/ClusterNav/blob/7196fa2aed89ea1b727f58970c12fb7ef3d44b6f/README.md?plain=1#L52"
+  },
+  "filingqa-checks": {
+    "says": "Every claim cites the passage it came from, and figures are also checked against the data the company filed with the SEC.",
+    "quote": "against the filing’s own XBRL data",
+    "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/README.md?plain=1#L3-L6",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/README.md?plain=1#L3-L6",
+        "quote": "each citing the filing chunk it came from"
+      }
+    ]
+  },
+  "filingqa-held-out": {
+    "says": "On 58 questions held back from tuning, it gave no false answers and declined 2 of the 48 it should have answered.",
+    "quote": "2 of 48 answerable questions abstained … with no false answers",
+    "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/README.md?plain=1#L95-L97",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/README.md?plain=1#L96",
+        "quote": "held-out set … 58 questions"
+      }
+    ]
+  },
+  "filingqa-exxon": {
+    "says": "Exxon Mobil’s total current assets were $83,382 million at December 31, 2025. Exxon Mobil’s total current assets were $97,787 million at March 31, 2026. This is higher than the December 31, 2025 figure, so current assets rose over the period and did not fall.",
+    "quote": "Total current assets 97,787 83,382",
+    "source": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000067/xom-20260331.htm#:~:text=Total%20current%20assets",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/eval/runs/cdcc98ff4291.results.jsonl#L45"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/eval/datasets/golden_v1.jsonl#L45",
+        "quote": "How much did Exxon Mobil’s total current assets fall between December 31, 2025, and March 31, 2026?"
+      }
+    ]
+  },
+  "filingqa-apple": {
+    "says": "The provided evidence does not include Apple’s fiscal 2010 10-K or any fiscal 2010 net income figure.",
+    "quote": "none of 60 unanswerable questions answered",
+    "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/README.md?plain=1#L91-L93",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/eval/runs/cdcc98ff4291.results.jsonl#L137"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/FilingQA/blob/4c05efa02128cd7e1d0fea3a1c9abc18c75f43e8/eval/datasets/golden_v1.jsonl#L137",
+        "quote": "How much net income did Apple report for the year in its fiscal 2010 10-K?"
+      }
+    ]
+  },
+  "agent-bridge-supervisor": {
+    "says": "You approve the plan, the builder writes the code, and a supervisor set up as read-only compares each report with the repository before giving the next instruction.",
+    "quote": "read-only; verifies each builder report against the repo",
+    "source": "https://github.com/Dakuaisu/agent-bridge/blob/3c3f53641cd5f817da0a29ce614de75c7d006729/README.md?plain=1#L34-L35"
+  },
+  "agent-bridge-no-commits": {
+    "says": "In one test the builder reported phase 1 complete. The supervisor checked Git, and there wasn’t a single commit.",
+    "quote": "there wasn’t a single commit",
+    "source": "https://github.com/Dakuaisu/agent-bridge/blob/3c3f53641cd5f817da0a29ce614de75c7d006729/README.md?plain=1#L3-L4",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/agent-bridge/blob/3c3f53641cd5f817da0a29ce614de75c7d006729/README.md?plain=1#L3",
+        "quote": "the builder reported Phase 1 complete. The supervisor checked Git"
+      }
+    ]
+  },
+  "agent-bridge-alpha": {
+    "says": "It’s an alpha.",
+    "quote": "Alpha (0.1.0)",
+    "source": "https://github.com/Dakuaisu/agent-bridge/blob/3c3f53641cd5f817da0a29ce614de75c7d006729/README.md?plain=1#L135",
+    "proven": false
+  },
+  "clusternav-route": {
+    "says": "It plans the route with Apple Maps and sends each turn to a Bajaj Pulsar N250 over Bluetooth.",
+    "quote": "sends turn arrows … to the 2026 Bajaj Pulsar N250’s dashboard",
+    "source": "https://github.com/Dakuaisu/ClusterNav/blob/7196fa2aed89ea1b727f58970c12fb7ef3d44b6f/README.md?plain=1#L7",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/ClusterNav/blob/7196fa2aed89ea1b727f58970c12fb7ef3d44b6f/README.md?plain=1#L7",
+        "quote": "plans a route with Apple Maps … over Bluetooth Low Energy"
+      }
+    ]
+  },
+  "clusternav-pause": {
+    "says": "If the GPS position is more than 5 seconds old or less accurate than 50 metres, the arrows pause.",
+    "quote": "older than 5 s or worse than 50 m pauses the arrows",
+    "source": "https://github.com/Dakuaisu/ClusterNav/blob/7196fa2aed89ea1b727f58970c12fb7ef3d44b6f/README.md?plain=1#L52"
+  },
+  "clusternav-road": {
+    "says": "It’s a development build, not yet proven on the road.",
+    "quote": "not a road-validated release",
+    "source": "https://github.com/Dakuaisu/ClusterNav/blob/7196fa2aed89ea1b727f58970c12fb7ef3d44b6f/README.md?plain=1#L28",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/ClusterNav/blob/7196fa2aed89ea1b727f58970c12fb7ef3d44b6f/README.md?plain=1#L28",
+        "quote": "a development build"
+      }
+    ],
+    "proven": false
+  },
+  "almora-drafts": {
+    "says": "Bills can be drafted offline, but a sale only counts once the server accepts it, so a draft never changes the stock or the books.",
+    "quote": "Only a successful post records the sale",
+    "source": "https://github.com/Dakuaisu/Almora/blob/2d77a6b0305dd9ccca90e0c7dc2dd8af49be8081/README.md?plain=1#L10",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/Almora/blob/2d77a6b0305dd9ccca90e0c7dc2dd8af49be8081/README.md?plain=1#L10",
+        "quote": "updates stock and the books"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/Almora/blob/2d77a6b0305dd9ccca90e0c7dc2dd8af49be8081/docs/DECISIONS.md?plain=1#L324",
+        "quote": "Drafts made offline still wait until the device is online"
+      }
+    ]
+  },
+  "almora-platforms": {
+    "says": "It’s written in Rust for macOS, Windows and Android,",
+    "quote": "for macOS, Windows and Android",
+    "source": "https://github.com/Dakuaisu/Almora/blob/2d77a6b0305dd9ccca90e0c7dc2dd8af49be8081/README.md?plain=1#L3",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/Almora/blob/2d77a6b0305dd9ccca90e0c7dc2dd8af49be8081/README.md?plain=1#L34",
+        "quote": "a Rust core and Tauri app"
+      }
+    ]
+  },
+  "almora-made-up-data": {
+    "says": "has only been tested with made-up data so far.",
+    "quote": "synthetic data only",
+    "source": "https://github.com/Dakuaisu/Almora/blob/2d77a6b0305dd9ccca90e0c7dc2dd8af49be8081/README.md?plain=1#L5",
+    "proven": false
+  },
+  "xbrl-overlap": {
+    "says": "I trained a 1.7-billion-parameter open model to label the figures in SEC filings, after removing 18,184 of 215,284 candidate examples that overlapped with the test.",
+    "quote": "18,184 of 215,284 … flagged and removed",
+    "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/README.md?plain=1#L44",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/README.md?plain=1#L44",
+        "quote": "18,184 of 215,284 eligible training instances flagged and removed"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/README.md?plain=1#L42",
+        "quote": "Only the 1.7B student was trained"
+      }
+    ]
+  },
+  "xbrl-running": {
+    "says": "The comparison is still running.",
+    "quote": "blanks fill only from measured runs",
+    "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/README.md?plain=1#L7",
+    "proven": false
+  },
+  "xbrl-curve": {
+    "says": "Measured on my development set, not the final test.",
+    "quote": "these are not public FinNI test scores",
+    "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L7",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L7",
+        "quote": "held-out development filings"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L14",
+        "quote": "2,512 … 0.7549"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L15",
+        "quote": "5,008 … 0.7712"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L16",
+        "quote": "10,000 … 0.8660"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L17",
+        "quote": "20,000 … 0.8813"
+      },
+      {
+        "source": "https://github.com/Dakuaisu/xbrl-frontier/blob/ece45e080bf9c35b3003529d52cd01a29af45fc5/docs/paper/learning-curve.md?plain=1#L18",
+        "quote": "37,721 … 0.9024"
+      }
+    ]
+  },
+  "agriapp": {
+    "says": "AgriApp predicts crops in your browser and matches the Python original on all 2,200 rows.",
+    "quote": "the browser returns the same crop as scikit-learn",
+    "source": "https://github.com/Dakuaisu/crop-explorer/blob/8344df93bbbcca248e5152dca28f55bb515a3b66/README.md?plain=1#L26",
+    "also_check": [
+      {
+        "source": "https://github.com/Dakuaisu/crop-explorer/blob/8344df93bbbcca248e5152dca28f55bb515a3b66/README.md?plain=1#L26",
+        "quote": "2,200 of 2,200"
+      }
+    ]
+  },
+  "sound-sculptor": {
+    "says": "Sound Sculptor turns a mood or a sentence into a Spotify playlist, and leaves out any AI suggestion it can’t find on Spotify.",
+    "quote": "kept only if its normalized title and a credited artist match",
+    "source": "https://github.com/Dakuaisu/Sound-Sculptor/blob/a57812a0cc1faf795aec3f793d739b5a7e6a610c/README.md?plain=1#L20"
+  },
+  "pinwall": {
+    "says": "Pinwall rotates your wallpaper through a Pinterest board on macOS and Windows.",
+    "quote": "a changing wallpaper on macOS and Windows 10/11",
+    "source": "https://github.com/Dakuaisu/pinterest-wallpaper/blob/67a023b8d36091ab5cb46fb494540ee53438cd32/README.md?plain=1#L7"
+  },
+  "kiro-bed-warmer": {
+    "says": "kiro-bed-warmer gets a Kiro subagent’s first output in 1.47 seconds instead of 5.87.",
+    "quote": "first output … 5.87 s … 1.47 s",
+    "source": "https://github.com/Dakuaisu/kiro-bed-warmer/blob/31159dac3e65b910b2cc7cdb260c367e8b080b11/README.md?plain=1#L43"
+  }
+}

@@ -1,0 +1,321 @@
+@font-face {
+  font-family: Ysabeau;
+  src: url(fonts/ysabeau-roman.woff2) format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ysabeau;
+  src: url(fonts/ysabeau-italic.woff2) format("woff2");
+  font-weight: 1 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Arial at Ysabeau's size, so the page doesn't jump when the font arrives. */
+@font-face {
+  font-family: "Ysabeau fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 93.5%;
+  ascent-override: 112.7%;
+  descent-override: 30.9%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: only light;
+  --red: #c2261b;
+  --grey: #595959;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 77.5rem;
+  margin: 0 auto;
+  padding: 2.25rem 3.5rem 4rem;
+  background: #fff;
+  color: #000;
+  font: 450 1.3125rem / 1.52 Ysabeau, "Ysabeau fallback", sans-serif;
+  text-wrap: pretty;
+}
+
+.shapes {
+  position: absolute;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.17em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.11em;
+}
+
+a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.75rem;
+  font-size: 1.1875rem;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 15.5em;
+  margin: 5.75rem 0 2.75rem;
+  font-size: clamp(2.125rem, 5.1vw, 4.5rem);
+  line-height: 1.07;
+  letter-spacing: -0.018em;
+}
+
+h2 {
+  max-width: 21em;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.6875rem, 2.8vw, 2.5rem);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+}
+
+section {
+  margin-top: 9.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 18.75fr);
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+  max-width: 64.25rem;
+}
+
+.row + .row {
+  margin-top: 2.25rem;
+}
+
+dt {
+  font-style: italic;
+}
+
+dd {
+  margin-top: 0.35rem;
+}
+
+/* A mark stays on the line of the word it follows and never makes that line taller. */
+.keep {
+  white-space: nowrap;
+}
+
+.mark {
+  position: relative;
+  top: -0.36em;
+  margin-left: 0.1em;
+  color: var(--red);
+  line-height: 0;
+}
+
+.mark svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: -0.7em -0.45em;
+}
+
+symbol {
+  overflow: visible;
+}
+
+svg {
+  fill: currentColor;
+}
+
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--grey);
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+.sources li {
+  position: relative;
+  padding: 0.22rem 0 0 1.6rem;
+}
+
+.sources li + li {
+  margin-top: 0.875rem;
+}
+
+.sources svg {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--red);
+}
+
+.sources a {
+  white-space: nowrap;
+}
+
+figure {
+  margin-top: 3.25rem;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.9rem;
+  color: var(--grey);
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+.phone {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+
+.phone img {
+  width: min(18.75rem, 100%);
+  border-radius: 2.875rem;
+}
+
+.phone figcaption {
+  max-width: 13rem;
+  margin: 0 0 1.5rem;
+}
+
+.curve {
+  margin-top: 1.25rem;
+}
+
+.curve > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.curve path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.curve text {
+  font-size: 20px;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-anchor: middle;
+}
+
+.examples {
+  fill: var(--grey);
+}
+
+footer {
+  margin-top: 9.5rem;
+  color: var(--grey);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 899px) {
+  .row {
+    display: block;
+    max-width: 40rem;
+  }
+
+  .row + .row {
+    margin-top: 2.75rem;
+  }
+
+  .sources {
+    margin-top: 1.125rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 1.5rem 1.375rem 3rem;
+    font-size: 1.25rem;
+  }
+
+  h1 {
+    margin: 3.5rem 0 1.75rem;
+  }
+
+  section,
+  footer {
+    margin-top: 6rem;
+  }
+
+  figure {
+    margin-top: 2.25rem;
+  }
+
+  .phone {
+    display: block;
+  }
+
+  .phone figcaption {
+    max-width: none;
+    margin: 0.9rem 0 0;
+  }
+
+  .curve text {
+    font-size: 31px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .first svg {
+    animation: draw 0.45s 0.8s ease-out backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
